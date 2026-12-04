@@ -6,6 +6,10 @@ let ladraoImgDireita;
 let ladraoImgEsquerda;
 let ladraoImgFrente;
 let ladraoImgCostas;
+let ladraoDireitaAnim;
+let ladraoEsquerdaAnim;
+let ladraoFrenteAnim;
+let ladraoCostasAnim;
 
 let diamante;
 let diamanteImg;
@@ -30,6 +34,15 @@ function preload (){
     portaImg = loadImage("porta1.png");
     portaAnim = loadAnimation("porta1.png", "porta2.png", "porta3.png", "porta4.png", "porta5.png");
     ladraoImgFrente = loadImage("ladrao.png");
+    ladraoImgCostas = loadImage("ladraocostas1.png");
+    ladraoImgDireita = loadImage("ladraodireita1.png");
+    ladraoImgEsquerda = loadImage("ladraoesquerda1.png");
+    ladraoDireitaAnim = loadAnimation("ladraodireita1.png", "ladraodireita2.png", "ladraodireita3.png");
+    ladraoEsquerdaAnim = loadAnimation("loadesquerda1.png", "ladraoesquerda2.png", "ladraoesquerda3.png");
+    ladraoFrenteAnim = loadAnimation("frente1.png", "frente2.png", "frente3.png");
+    ladraoCostasAnim = loadAnimation("ladraocostas1.png", "ladraocostas2.png");
+
+
 }
 
 function setup (){
