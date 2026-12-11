@@ -27,6 +27,10 @@ let diamanteColetado = false;
 let venceu = false;
 let gameOver = false;
 
+let moving;
+let direction = "costas";
+let gameState = "start";
+
 function preload (){
     fundoImg = loadImage("cenario.png");
     diamanteImg = loadImage("diamante.png");
@@ -66,6 +70,13 @@ function setup (){
 
     ladrao = createSprite(39, 350);
     ladrao.addImage("frente", ladraoImgFrente);
+    ladrao.addImage("costas", ladraoImgCostas);
+    ladrao.addImage("direita", ladraoImgDireita);
+    ladrao.addImage("esquerda", ladraoImgEsquerda);
+    ladrao.addAnimation("frenteAnim", ladraoFrenteAnim);
+    ladrao.addAnimation("costasAnim", ladraoCostasAnim);
+    ladrao.addAnimation("esquerdaAnim", ladraoEsquerdaAnim);
+    ladrao.addAnimation("direitaAnim", ladraoDireitaAnim);
     ladrao.scale = 0.6
 
 
@@ -74,20 +85,71 @@ function setup (){
 function draw (){
     background (0);
 
-    if(keyDown("w") || keyDown("UP_ARROW")){
-        ladrao.y -= 5;
+    moving = false;
+    laser1.velocity.x = 0;
+    laser2.velocity.x = 0;
+
+    if(gameState === "start"){
+        textSize(20);
+        stroke("#a1151c");
+        fill("#ffffff");
+        text("Pressione a barra de espaço para iniciar!", width/2, height/2);
     }
 
-    if(keyDown("a") || keyDown("LEFT_ARROW")){
-        ladrao.x -= 5;
-    }
+    if(gameState === "play"){
+        if(keyDown("w") || keyDown("UP_ARROW")){
+            ladrao.y -= 5;
+            ladrao.changeAnimation("frenteAnim");
+            moving = true;
+            direction = "frente";
+        }
 
-    if(keyDown("s") || keyDown(DOWN_ARROW)){
-        ladrao.y += 5;
-    }
+        if(keyDown("a") || keyDown("LEFT_ARROW")){
+            ladrao.x -= 5;
+            ladrao.changeAnimation("esquerdaAnim");
+            moving = true;
+            direction = "esquerda";
+        }
 
-    if(keyDown("d") || keyDown(RIGHT_ARROW)){
-        ladrao.x += 5;
+        if(keyDown("s") || keyDown(DOWN_ARROW)){
+            ladrao.y += 5;
+            ladrao.changeAnimation("costasAnim");
+            moving = true;
+            direction = "esquerda";
+        }
+
+        if(keyDown("d") || keyDown(RIGHT_ARROW)){
+            ladrao.x += 5;
+            ladrao.changeAnimation("direitaAnim");
+            moving = true;
+            direction = "direita";
+        }
+
+        if(!moving){
+            if(direction === "frente"){
+                ladrao.changeImage("frente");
+            }
+            if(direction === "costas"){
+                ladrao.changeImage("costas");
+            }
+            if(direction === "direita"){
+                ladrao.changeImage("direita");
+            }
+            if(direction === "esquerda"){
+                ladrao.changeImage("esquerda");
+            }
+
+        }
+        laser1.velocity.x = 5;
+        laser2.velocity.x = -6;
+
+        if(laser1.velocity.x > width -20){
+            laser1.x = 0;
+        }
+
+        if(laser2.x < -20){
+            laser2.x = 400;
+        }
     }
 
     drawSprites();
