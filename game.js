@@ -33,6 +33,8 @@ let gameState = "start";
 
 let justWon = false;
 
+let winMessageTime = 0; 
+
 function preload (){
     fundoImg = loadImage("cenario.png");
     diamanteImg = loadImage("diamante.png");
@@ -150,6 +152,22 @@ function draw (){
             gameState = "end";
             ladrao.visible = false;
         }
+
+        if(ladrao.isTouching(diamante)){
+            diamanteColetado = true;
+            diamante.visible = false;
+            porta.changeAnimation("abrindo");
+            porta.animation.looping = false;
+            porta.animation.play();
+        }
+
+        if(ladrao.isTouching(porta) && diamanteColetado){
+            ladrao.visible = false
+            laser1.velocity.x = 0;
+            laser2.velocity.x = 0;
+            justWon = true;
+            gameState = "win";
+        }
     }
 
     drawSprites();
@@ -171,6 +189,21 @@ function draw (){
 
     if(keyWentDown(" ") && (gameState === "end" || gameState === "win" && !justWon)){
         resetGame();
+    }
+
+    if(gameState === "win"){
+        textSize(20);
+        textAlign(CENTER);
+        stroke("#003b02");
+        fill("#00af0f");
+        if (millis() - winMessageTime < 2000) {
+            text("Missão completa com sucesso!", width/2, height/2);
+        } else {
+            text("Missão completa com sucesso!", width/2, height/2 - 40);
+            text("Pressione a barra de espaço para reiniciar!", width/2, height/2 + 30);
+            justWon = false;
+        }
+        porta.changeAnimation("fechada");
     }
 }
 
